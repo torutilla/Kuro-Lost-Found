@@ -4,19 +4,19 @@
 Kuro is a **portfolio/demo project**: a stable public showcase for recruiters, reviewers, and classmates to explore the app's design and engineering. It is not presented as a supported public pet-recovery service.
 
 ## Current Status
-The core report flow, Google OAuth flow, socket authentication, live pet-report updates, feed pagination, and direct report pages have been implemented. The messaging feature is intentionally incomplete and marked as such.
+The core report flow, Google OAuth flow, socket authentication, live pet-report updates, feed pagination, direct report pages, and report-linked messaging are implemented. The server test suite includes authentication, health, pet, user, and messaging coverage.
 
 ## Technology Stack
 - **Frontend**: React, React Router, MUI, Leaflet, Socket.IO client
 - **Backend**: Node.js, Express, PostgreSQL with PostGIS, Node-pg-migrate
-- **Socket.IO**: Real-time pet report updates via authenticated sockets
+- **Socket.IO**: Real-time pet report and messaging updates via authenticated sockets
 - **Build**: Vite + React, Node/Express server
 
 ## Local Setup
 ### Prerequisites
 - Node.js (v20+)
 - PostgreSQL with PostGIS extension
-- npm or npm
+- npm
 
 ### Installation
 **Frontend**
@@ -32,6 +32,8 @@ cd server
 npm install
 npm run db:migrate
 npm run build
+npm run test:typecheck
+npm test
 ```
 
 ### Environment Variables
@@ -44,7 +46,7 @@ VITE_API_BASE_URL=http://localhost:8080
 
 **server/.env**
 ```
-DATABASE_URL=postgresql://kuro:***REMOVED***@localhost:5432/kuro_db
+DATABASE_URL=postgresql://kuro:kuro_app_2026@localhost:5432/kuro_db
 PORT=80
 NODE_ENV=production
 JWT_SECRET=change-this-to-a-long-random-string
@@ -55,7 +57,7 @@ GOOGLE_CLIENT_SECRET=your-google-client-secret
 ```
 
 ### Running
-```
+```bash
 # Start server
 cd server
 npm run dev
@@ -72,10 +74,25 @@ npm run dev
 - Direct report URLs
 - Live pet-report updates via Socket.IO
 
-### Messaging (Incomplete - marked in checklist)
-- Conversations created per report
-- Message sending/receiving via Socket.IO
+### Messaging (Complete)
+- One conversation per pet report and participant pair
+- Authenticated message sending/receiving via Socket.IO
+- Persistent PostgreSQL conversations and messages
 - Read/unread state management
+
+## Testing
+
+From `server/`, run:
+
+```bash
+npm run check
+```
+
+This runs the server build, type-checks both `src/` and `test/`, then runs the Vitest suite. The test type-check uses the official `@types/supertest` declarations and explicit Vitest imports.
+
+## Database
+
+See [server/database.md](server/database.md) for the schema decisions, ERD, indexes, status transitions, and demo accounts.
 
 ## Screenshots
 - Home: docs/screenshots/home.png
